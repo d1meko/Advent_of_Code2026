@@ -41,8 +41,8 @@ int main() {
 void print_list(node_t *l) {
   node_t *temp_l = l;
 
-  for (; l != NULL; l = l->next)
-    printf("%d\n", l->n);
+  for (; temp_l != NULL; temp_l = temp_l->next)
+    printf("%d\n", temp_l->n);
 }
 
 int countNumbers(node_t *s, int times, int mult) {
