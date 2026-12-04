@@ -26,11 +26,21 @@ int main() {
     return -1;
   }
 
-  while (fscanf(f, "%d", &temp->n) != EOF) {
-    node_t *new = (node_t *)malloc(sizeof(node_t));
-    temp->next = new;
-    temp = temp->next;
+  int x;
+  temp = NULL;
+  n_list->next = NULL;
+
+  while (fscanf(f, "%d", &x) == 1) {
+    if (temp == NULL) {
+      temp = n_list;
+    } else {
+      temp->next = malloc(sizeof(node_t));
+      temp = temp->next;
+    }
+    temp->n = x;
+    temp->next = NULL;
   }
+
   countNumbers(n_list, REPEAT, 1);
 
   free(n_list);
@@ -46,7 +56,7 @@ void print_list(node_t *l) {
 }
 
 int countNumbers(node_t *s, int times, int mult) {
-  max_number_t n = {0, 0};
+  max_number_t n = {10000, 0};
   node_t *temp1 = s, *temp2 = s;
   int count;
 
@@ -63,7 +73,7 @@ int countNumbers(node_t *s, int times, int mult) {
       }
     }
     temp2 = s;
-    if (count > n.count) {
+    if (count < n.count) {
       n.count = count;
       n.number = temp1->n;
     }
